@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title> Gestão de Leads</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #f0f2f5; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 { color: #1a73e8; margin-bottom: 30px; }
+
+        .container { 
+            width: 100%; 
+            max-width: 900px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+        }
+
+        .card { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+        }
+
+        /* Estilo para labels acima dos inputs */
+        .form-group { 
+            margin-bottom: 15px; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        label { 
+            font-weight: bold; 
+            margin-bottom: 8px; 
+            color: #555; 
+            font-size: 14px;
+        }
+
+        input, select { 
+            padding: 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button { 
+            background-color: #1a73e8; 
+            color: white; 
+            padding: 12px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold;
+            width: 100%;
+        }
+
+        button:hover { background-color: #1557b0; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background-color: #f8f9fa; color: #333; }
+
+        .status-badge { 
+            background: #e8f0fe; 
+            color: #1a73e8; 
+            padding: 4px 10px; 
+            border-radius: 15px; 
+            font-size: 12px; 
+            font-weight: bold;
+        }
+
+        .btn-avancar { 
+            background-color: #34a853; 
+            width: auto; 
+            padding: 6px 12px; 
+            font-size: 14px; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚗 Sistema de Gestão de Leads</h1>
+
+    <div class="container">
+        <div class="card">
+            <h3>Novo Cadastro</h3>
+            <form id="leadForm">
+                <div class="form-group">
+                    <label>Nome do Cliente</label>
+                    <input type="text" id="nome" placeholder="Digite o nome completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="text" id="telefone" placeholder="(00) 00000-0000" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Canal de Origem</label>
+                    <select id="origem">
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="telefone">Telefone</option>
+                        <option value="visita presencial">Visita Presencial</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Veículo de Interesse</label>
+                    <input type="text" id="veiculo" placeholder="Ex: Modelo do carro" required>
+                </div>
+
+                <button type="submit">Salvar Lead</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>Leads em Negociação</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Veículo</th>
+                        <th>Estágio</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="leadsTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
